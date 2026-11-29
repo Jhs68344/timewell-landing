@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeWell | Offset Well Analysis · Time is Money</title>
+<meta name="description" content="Análisis de pozos offset con IA y 60 años de experiencia combinada para reducir NPT y costos de perforación.">
+<!--
+  =====================================================================
+  LANDING PAGE BILINGÜE (ES / EN) – ANÁLISIS DE POZOS OFFSET
+  Archivo único y autocontenido: guardar como index.html y abrir.
+  - Cambiar el nombre de marca: buscar "TimeWell" / "Time<b>Well</b>" (título, barra, pie).
+  - Textos: objeto "I18N" en el script (claves es / en).
+  - Formulario: ver función handleSubmit() para conectar un backend.
+  =====================================================================
+-->
+<style>
+/* ---------- Variables de diseño ---------- */
+:root{
+  --bg:#0b1623;          /* azul marino profundo */
+  --bg-2:#101f31;        /* superficie */
+  --bg-3:#16293f;        /* tarjetas */
+  --line:#24394f;
+  --text:#e8eef5;
+  --muted:#9fb0c3;
+  --accent:#f2a900;      /* ámbar */
+  --accent-2:#ffc43d;
+  --ok:#2ecc8f;          /* esmeralda para confirmación */
+  --err:#ff6b6b;
+  --radius:10px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:152px}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:14px}
+.eyebrow{
+  display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;
+}
+.lead{color:var(--muted);max-width:660px;margin-bottom:44px}
+
+/* ---------- Barra superior ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;background:rgba(11,22,35,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:144px}
+.brand{display:flex;align-items:center;gap:18px;font-weight:800;letter-spacing:.04em;text-decoration:none}
+.logo{width:104px;height:104px;flex:0 0 auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:2rem;font-weight:800;letter-spacing:.02em}
+.brand-name b{color:var(--accent)}
+.brand-sub{font-size:.85rem;letter-spacing:.06em;color:var(--muted);opacity:.85;margin-top:2px}
+.brand-tag{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-link{color:var(--muted);text-decoration:none;font-size:.92rem}
+.nav-link:hover{color:var(--text)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{
+  background:transparent;color:var(--muted);border:0;padding:7px 14px;
+  font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.06em;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#111}
+.lang button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent-2);outline-offset:2px;
+}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-block;background:var(--accent);color:#111;font-weight:800;border:0;
+  padding:15px 28px;border-radius:var(--radius);text-decoration:none;font-size:1rem;
+  cursor:pointer;transition:transform .15s,background .15s;font-family:inherit;
+}
+.btn:hover{background:var(--accent-2);transform:translateY(-1px)}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:110px 0 96px;border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 400px at 85% -10%,rgba(242,169,0,.14),transparent 60%),
+    linear-gradient(180deg,#0b1623 0%,#0e1b2b 100%);
+}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);max-width:860px;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--muted);font-size:1.15rem;max-width:720px;margin-bottom:34px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:54px;padding-top:30px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:2rem;color:var(--accent);line-height:1}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* ---------- Pilares ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;
+}
+.card .ico{
+  width:42px;height:42px;border-radius:8px;background:rgba(242,169,0,.12);color:var(--accent);
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.card .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* ---------- Proceso ---------- */
+.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;list-style:none}
+.step{
+  position:relative;background:var(--bg);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 22px 24px;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);position:absolute;top:-16px;left:20px;
+  background:var(--accent);color:#111;font-weight:900;padding:3px 12px;border-radius:6px;font-size:.9rem;
+}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* ---------- Equipo ---------- */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.person{
+  display:flex;gap:20px;background:var(--bg-3);border:1px solid var(--line);
+  border-radius:var(--radius);padding:28px;
+}
+.years{
+  flex:0 0 92px;height:92px;border-radius:50%;border:3px solid var(--accent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.years b{font-size:1.9rem;line-height:1;color:var(--accent)}
+.years span{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.person h3{font-size:1.2rem;margin-bottom:6px}
+.person p{color:var(--muted);font-size:.95rem}
+.person ul{margin-top:10px;padding-left:18px;color:var(--muted);font-size:.93rem}
+.person li{margin-bottom:4px}
+
+/* ---------- Contacto ---------- */
+.contact-wrap{display:grid;grid-template-columns:5fr 7fr;gap:46px;align-items:start}
+.contact-wrap .lead{margin-bottom:20px}
+.secure{
+  display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem;
+  border-left:3px solid var(--ok);padding-left:14px;
+}
+form{background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+input,select,textarea{
+  width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:12px 13px;font:inherit;font-size:.97rem;
+}
+textarea{min-height:120px;resize:vertical}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+.error{display:none;color:var(--err);font-size:.8rem;margin-top:5px}
+.field.invalid .error{display:block}
+.success{
+  display:none;margin-top:18px;background:rgba(46,204,143,.1);border:1px solid var(--ok);
+  color:#baf5de;padding:16px;border-radius:8px;font-size:.95rem;
+}
+.success.show{display:block}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0} /* campo trampa anti-spam */
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+footer .container{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .grid-4,.steps{grid-template-columns:1fr 1fr}
+  .team,.contact-wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:60px 0}
+  .hero{padding:72px 0 64px}
+  .grid-4,.steps,.row{grid-template-columns:1fr}
+  .nav-link{display:none}
+  .nav .container{height:112px}
+  .logo{width:78px;height:78px}
+  .brand{gap:12px}
+  .brand-name{font-size:1.5rem}
+  .brand-tag{font-size:.66rem}
+  .brand-sub{font-size:.7rem}
+  html{scroll-padding-top:120px}
+  .person{flex-direction:column}
+  .hero-stats{gap:22px}
+  form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="TimeWell">
+      <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+        <!-- Aro de reloj con marcas de hora (tiempo) -->
+        <circle cx="60" cy="60" r="56" fill="#0e1b2b" stroke="#f2a900" stroke-width="4"/>
+        <g stroke="#f2a900" stroke-width="3" stroke-linecap="round">
+          <path d="M60 8v6M8 60h6M106 60h6"/>
+        </g>
+        <!-- Torre de perforación (derrick) -->
+        <g fill="none" stroke="#f2a900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 88 54 22M80 88 66 22"/>
+          <path d="M54 22h12M50.6 38h18.8M47.2 54h25.6M43.8 70h32.4M40 88h40"/>
+          <path d="M54 22 69.4 38 47.2 54 72.8 54 43.8 70 76.2 70 40 88M66 22 50.6 38"/>
+          <path d="M50.6 38 72.8 54M69.4 38 47.2 54M47.2 54 76.2 70M72.8 54 43.8 70M43.8 70 80 88M76.2 70 40 88"/>
+        </g>
+        <!-- Bloque corona, cable y bloque viajero -->
+        <rect x="52" y="14" width="16" height="8" rx="1.5" fill="#f2a900"/>
+        <path d="M60 22v34" stroke="#e8eef5" stroke-width="1.6"/>
+        <rect x="55" y="56" width="10" height="7" rx="1" fill="#e8eef5"/>
+        <!-- Sarta de perforación y broca bajo el suelo -->
+        <path d="M60 63v41" stroke="#e8eef5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M54 104h12l-6 8z" fill="#e8eef5"/>
+        <!-- Línea de suelo y estratos -->
+        <path d="M14 88h92" stroke="#f2a900" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M26 96c10 3 18-3 28 0M66 96c10 3 18-3 28 0M32 105c8 2 14-2 22 0M66 105c8 2 14-2 22 0" fill="none" stroke="#f2a900" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+      </svg><span class="brand-txt"><span class="brand-name">Time<b>Well</b></span><span class="brand-tag" data-i18n="tagline">El tiempo es dinero</span><span class="brand-sub" data-i18n="brand_sub">Análisis de pozos offset</span></span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="#contacto" data-i18n="nav_contact">Contacto</a>
+      <!-- Selector de idioma -->
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow" data-i18n="hero_eyebrow">Análisis de pozos offset</span>
+    <h1 data-i18n-html="hero_title">Reduzca el NPT. <em>El tiempo es dinero.</em></h1>
+    <p class="sub" data-i18n="hero_sub">Análisis de pozos offset potenciado con inteligencia artificial y respaldado por 60 años combinados de experiencia real: 20 años de ingeniería y perforación + 40 años como Company Man.</p>
+    <a class="btn" href="#contacto" data-i18n="hero_cta">Solicitar evaluación</a>
+    <div class="hero-stats">
+      <div class="stat"><b>60</b><span data-i18n="stat_years">años de experiencia combinada</span></div>
+      <div class="stat"><b>20 + 40</b><span data-i18n="stat_split">ingeniería + campo</span></div>
+      <div class="stat"><b>IA</b><span data-i18n="stat_ai">cruce ágil de datos históricos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILARES ============ -->
+<section id="pilares">
+  <div class="container">
+    <span class="eyebrow" data-i18n="p_eyebrow">Por qué elegirnos</span>
+    <h2 data-i18n="p_title">Cuatro pilares para perforar con menos riesgo</h2>
+    <p class="lead" data-i18n="p_lead">Cada hora de taladro perdida es un costo directo. Convertimos la historia de sus pozos vecinos en decisiones que ahorran tiempo y dinero.</p>
+    <div class="grid-4">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3 data-i18n="p1_t">Menos NPT, ahorro directo</h3>
+        <p data-i18n="p1_d">Identificamos de antemano las causas recurrentes de tiempo no productivo para reducir costos de taladro.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg></div>
+        <h3 data-i18n="p2_t">Experiencia real de campo</h3>
+        <p data-i18n="p2_d">Planeación y supervisión de perforación vividas en locación, no solo teoría ni software genérico.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+        <h3 data-i18n="p3_t">Grandes volúmenes con IA</h3>
+        <p data-i18n="p3_d">Procesamos y cruzamos reportes, registros y eventos operativos históricos de forma ágil y exhaustiva.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3 data-i18n="p4_t">Confidencialidad absoluta</h3>
+        <p data-i18n="p4_d">Protocolos estrictos de confidencialidad y resguardo de los datos operativos de su compañía.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso" class="alt">
+  <div class="container">
+    <span class="eyebrow" data-i18n="s_eyebrow">Metodología</span>
+    <h2 data-i18n="s_title">Cómo funciona el análisis de pozos offset</h2>
+    <p class="lead" data-i18n="s_lead">Un proceso claro en cuatro pasos, del dato crudo a la recomendación aplicable en el pozo.</p>
+    <ol class="steps">
+      <li class="step"><h3 data-i18n="s1_t">Recolección segura de datos</h3><p data-i18n="s1_d">Recibimos reportes diarios, registros y eventos de pozos offset bajo acuerdo de confidencialidad.</p></li>
+      <li class="step"><h3 data-i18n="s2_t">Procesamiento asistido por IA</h3><p data-i18n="s2_d">La IA estructura y cruza grandes volúmenes de información histórica para detectar patrones y eventos repetitivos.</p></li>
+      <li class="step"><h3 data-i18n="s3_t">Diagnóstico por veteranos</h3><p data-i18n="s3_d">Ingeniero y Company Man validan riesgos y cuellos de botella con criterio de campo.</p></li>
+      <li class="step"><h3 data-i18n="s4_t">Recomendaciones accionables</h3><p data-i18n="s4_d">Entregamos acciones concretas para aplicar antes y durante la operación de perforación.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EQUIPO ============ -->
+<section id="equipo">
+  <div class="container">
+    <span class="eyebrow" data-i18n="t_eyebrow">Equipo</span>
+    <h2 data-i18n="t_title">Quienes analizan su pozo han estado en el taladro</h2>
+    <p class="lead" data-i18n="t_lead">Ingeniería de planeación y experiencia operativa de campo trabajando juntas.</p>
+    <div class="team">
+      <article class="person">
+        <div class="years"><b>20</b><span data-i18n="yrs">años</span></div>
+        <div>
+          <h3 data-i18n="t1_t">Ingeniero de Petróleos</h3>
+          <p data-i18n="t1_d">20 años de experiencia en la industria.</p>
+          <ul>
+            <li data-i18n="t1_l1">13 años planeando pozos</li>
+            <li data-i18n="t1_l2">Supervisión directa de operaciones de perforación</li>
+          </ul>
+        </div>
+      </article>
+      <article class="person">
+        <div class="years"><b>40</b><span data-i18n="yrs2">años</span></div>
+        <div>
+          <h3 data-i18n="t2_t">Company Man</h3>
+          <p data-i18n="t2_d">Socio con 40 años de experiencia en campo.</p>
+          <ul>
+            <li data-i18n="t2_l1">Representación del operador en locación</li>
+            <li data-i18n="t2_l2">Conocimiento práctico de qué falla y por qué</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="alt">
+  <div class="container contact-wrap">
+    <div>
+      <span class="eyebrow" data-i18n="c_eyebrow">Contacto</span>
+      <h2 data-i18n="c_title">Solicite una evaluación</h2>
+      <p class="lead" data-i18n="c_lead">Cuéntenos sobre su próximo pozo o campaña. Le responderemos con un alcance inicial.</p>
+      <div class="secure"><span data-i18n="c_secure">Su información se maneja bajo estrictos protocolos de confidencialidad.</span></div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="name" data-i18n="f_name">Nombre</label>
+          <input id="name" name="name" type="text" autocomplete="name">
+          <div class="error" data-i18n="e_required">Campo obligatorio.</div>
+        </div>
+        <div class="field">
+          <label for="company" data-i18n="f_company">Empresa / Operadora</label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+          <div class="error" data-i18n="e_required">Campo obligatorio.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="email" data-i18n="f_email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <div class="error" data-i18n="e_email">Ingrese un correo válido.</div>
+        </div>
+        <div class="field">
+          <label for="region" data-i18n="f_region">Región / tipo de pozo</label>
+          <input id="region" name="region" type="text" data-i18n-ph="f_region_ph" placeholder="Ej.: Llanos, pozo horizontal">
+          <div class="error" data-i18n="e_required">Campo obligatorio.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message" data-i18n="f_msg">Mensaje</label>
+        <textarea id="message" name="message"></textarea>
+        <div class="error" data-i18n="e_msg">Escriba un mensaje (mínimo 10 caracteres).</div>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" data-i18n="f_send">Enviar solicitud</button>
+      <div class="success" id="ok" role="status" data-i18n="f_ok">Gracias. Recibimos su solicitud y le responderemos pronto. Su información se tratará de forma confidencial.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="yr"></span> TimeWell · <span data-i18n="tagline">El tiempo es dinero</span></span>
+    <span data-i18n="foot">Time is Money · Análisis de pozos offset</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   TEXTOS BILINGÜES
+   data-i18n      -> texto plano
+   data-i18n-html -> permite etiquetas (solo contenido propio, confiable)
+   data-i18n-ph   -> placeholder de inputs
+   ===================================================================== */
+var I18N = {
+  es: {
+    nav_contact:"Contacto", tagline:"El tiempo es dinero", brand_sub:"Análisis de pozos offset",
+    hero_eyebrow:"Análisis de pozos offset",
+    hero_title:"Reduzca el NPT. <em>El tiempo es dinero.</em>",
+    hero_sub:"Análisis de pozos offset potenciado con inteligencia artificial y respaldado por 60 años combinados de experiencia real: 20 años de ingeniería y perforación + 40 años como Company Man.",
+    hero_cta:"Solicitar evaluación",
+    stat_years:"años de experiencia combinada", stat_split:"ingeniería + campo", stat_ai:"cruce ágil de datos históricos",
+    p_eyebrow:"Por qué elegirnos", p_title:"Cuatro pilares para perforar con menos riesgo",
+    p_lead:"Cada hora de taladro perdida es un costo directo. Convertimos la historia de sus pozos vecinos en decisiones que ahorran tiempo y dinero.",
+    p1_t:"Menos NPT, ahorro directo", p1_d:"Identificamos de antemano las causas recurrentes de tiempo no productivo para reducir costos de taladro.",
+    p2_t:"Experiencia real de campo", p2_d:"Planeación y supervisión de perforación vividas en locación, no solo teoría ni software genérico.",
+    p3_t:"Grandes volúmenes con IA", p3_d:"Procesamos y cruzamos reportes, registros y eventos operativos históricos de forma ágil y exhaustiva.",
+    p4_t:"Confidencialidad absoluta", p4_d:"Protocolos estrictos de confidencialidad y resguardo de los datos operativos de su compañía.",
+    s_eyebrow:"Metodología", s_title:"Cómo funciona el análisis de pozos offset",
+    s_lead:"Un proceso claro en cuatro pasos, del dato crudo a la recomendación aplicable en el pozo.",
+    s1_t:"Recolección segura de datos", s1_d:"Recibimos reportes diarios, registros y eventos de pozos offset bajo acuerdo de confidencialidad.",
+    s2_t:"Procesamiento asistido por IA", s2_d:"La IA estructura y cruza grandes volúmenes de información histórica para detectar patrones y eventos repetitivos.",
+    s3_t:"Diagnóstico por veteranos", s3_d:"Ingeniero y Company Man validan riesgos y cuellos de botella con criterio de campo.",
+    s4_t:"Recomendaciones accionables", s4_d:"Entregamos acciones concretas para aplicar antes y durante la operación de perforación.",
+    t_eyebrow:"Equipo", t_title:"Quienes analizan su pozo han estado en el taladro",
+    t_lead:"Ingeniería de planeación y experiencia operativa de campo trabajando juntas.",
+    yrs:"años", yrs2:"años",
+    t1_t:"Ingeniero de Petróleos", t1_d:"20 años de experiencia en la industria.",
+    t1_l1:"13 años planeando pozos", t1_l2:"Supervisión directa de operaciones de perforación",
+    t2_t:"Company Man", t2_d:"Socio con 40 años de experiencia en campo.",
+    t2_l1:"Representación del operador en locación", t2_l2:"Conocimiento práctico de qué falla y por qué",
+    c_eyebrow:"Contacto", c_title:"Solicite una evaluación",
+    c_lead:"Cuéntenos sobre su próximo pozo o campaña. Le responderemos con un alcance inicial.",
+    c_secure:"Su información se maneja bajo estrictos protocolos de confidencialidad.",
+    f_name:"Nombre", f_company:"Empresa / Operadora", f_email:"Correo electrónico",
+    f_region:"Región / tipo de pozo", f_region_ph:"Ej.: Llanos, pozo horizontal", f_msg:"Mensaje",
+    f_send:"Enviar solicitud",
+    f_ok:"Gracias. Recibimos su solicitud y le responderemos pronto. Su información se tratará de forma confidencial.",
+    e_required:"Campo obligatorio.", e_email:"Ingrese un correo válido.", e_msg:"Escriba un mensaje (mínimo 10 caracteres).",
+    foot:"El tiempo es dinero · Análisis de pozos offset"
+  },
+  en: {
+    nav_contact:"Contact", tagline:"Time is Money", brand_sub:"Offset well analysis",
+    hero_eyebrow:"Offset well analysis",
+    hero_title:"Cut NPT. <em>Time is Money.</em>",
+    hero_sub:"AI-powered offset well analysis backed by 60 combined years of real experience: 20 years in engineering and drilling + 40 years as a Company Man.",
+    hero_cta:"Request an evaluation",
+    stat_years:"years of combined experience", stat_split:"engineering + field", stat_ai:"fast cross-check of historical data",
+    p_eyebrow:"Why choose us", p_title:"Four pillars to drill with less risk",
+    p_lead:"Every lost rig hour is a direct cost. We turn the history of your offset wells into decisions that save time and money.",
+    p1_t:"Lower NPT, direct savings", p1_d:"We identify recurring causes of non-productive time upfront to cut rig costs.",
+    p2_t:"Real field experience", p2_d:"Drilling planning and supervision lived on location, not just theory or generic software.",
+    p3_t:"Large data volumes with AI", p3_d:"We process and cross-reference historical reports, logs and operational events quickly and thoroughly.",
+    p4_t:"Absolute confidentiality", p4_d:"Strict confidentiality protocols and safeguarding of your company's operational data.",
+    s_eyebrow:"Methodology", s_title:"How offset well analysis works",
+    s_lead:"A clear four-step process, from raw data to recommendations you can apply on the well.",
+    s1_t:"Secure data collection", s1_d:"We receive daily reports, logs and offset well events under a confidentiality agreement.",
+    s2_t:"AI-assisted processing", s2_d:"AI structures and cross-references large volumes of historical data to detect patterns and repeat events.",
+    s3_t:"Diagnosis by veterans", s3_d:"The engineer and Company Man validate risks and bottlenecks with field judgment.",
+    s4_t:"Actionable recommendations", s4_d:"We deliver concrete actions to apply before and during drilling operations.",
+    t_eyebrow:"Team", t_title:"The people analyzing your well have been on the rig",
+    t_lead:"Planning engineering and hands-on field experience working together.",
+    yrs:"years", yrs2:"years",
+    t1_t:"Petroleum Engineer", t1_d:"20 years of industry experience.",
+    t1_l1:"13 years planning wells", t1_l2:"Direct supervision of drilling operations",
+    t2_t:"Company Man", t2_d:"Partner with 40 years of field experience.",
+    t2_l1:"Operator representation on location", t2_l2:"Practical knowledge of what fails and why",
+    c_eyebrow:"Contact", c_title:"Request an evaluation",
+    c_lead:"Tell us about your next well or campaign. We will reply with an initial scope.",
+    c_secure:"Your information is handled under strict confidentiality protocols.",
+    f_name:"Name", f_company:"Company / Operator", f_email:"Email",
+    f_region:"Region / well type", f_region_ph:"E.g.: Llanos, horizontal well", f_msg:"Message",
+    f_send:"Send request",
+    f_ok:"Thank you. We received your request and will reply shortly. Your information will be treated confidentially.",
+    e_required:"Required field.", e_email:"Enter a valid email.", e_msg:"Write a message (at least 10 characters).",
+    foot:"Time is Money · Offset well analysis"
+  }
+};
+
+/* ---------- Cambio de idioma ---------- */
+function setLang(lang){
+  var dict = I18N[lang]; if(!dict) return;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n"); if(dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-html"); if(dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph"); if(dict[k] !== undefined) el.placeholder = dict[k];
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  document.title = "TimeWell | " + (lang === "es" ? "Análisis de pozos offset · El tiempo es dinero" : "Offset Well Analysis · Time is Money");
+  try{ localStorage.setItem("lang", lang); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+
+/* Idioma inicial: preferencia guardada > idioma del navegador > español */
+(function(){
+  var saved = null;
+  try{ saved = localStorage.getItem("lang"); }catch(e){}
+  var nav = (navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+  setLang(saved || nav);
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+
+/* ---------- Validación y envío del formulario ---------- */
+var form = document.getElementById("form");
+var okBox = document.getElementById("ok");
+
+function setInvalid(input, bad){ input.closest(".field").classList.toggle("invalid", bad); return bad; }
+
+function validate(){
+  var f = form.elements, bad = false;
+  ["name","company","region"].forEach(function(n){
+    if(setInvalid(f[n], f[n].value.trim().length < 2)) bad = true;
+  });
+  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim());
+  if(setInvalid(f.email, !emailOk)) bad = true;
+  if(setInvalid(f.message, f.message.value.trim().length < 10)) bad = true;
+  return !bad;
+}
+
+function handleSubmit(e){
+  e.preventDefault();
+  okBox.classList.remove("show");
+  if(form.elements.website.value) return;          // honeypot: bot detectado
+  if(!validate()){
+    var first = form.querySelector(".invalid input, .invalid textarea");
+    if(first) first.focus();
+    return;
+  }
+  /* -------------------------------------------------------------
+     CONECTAR BACKEND AQUÍ. Ejemplo con un servicio de formularios:
+       fetch("https://formspree.io/f/TU_ID", {
+         method:"POST", headers:{"Accept":"application/json"},
+         body:new FormData(form)
+       }).then(...)
+     Hoy solo se muestra la confirmación en pantalla.
+     ------------------------------------------------------------- */
+  okBox.classList.add("show");
+  form.reset();
+}
+form.addEventListener("submit", handleSubmit);
+// Quita el error al corregir el campo
+form.addEventListener("input", function(e){
+  var fld = e.target.closest(".field"); if(fld) fld.classList.remove("invalid");
+});
+</script>
+</body>
+</html>
