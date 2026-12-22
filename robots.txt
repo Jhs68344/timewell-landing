@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jhs68344.github.io/timewell-landing/sitemap.xml
+Sitemap: https://drillcol.com/sitemap.xml
